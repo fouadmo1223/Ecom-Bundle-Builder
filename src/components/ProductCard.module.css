@@ -1,0 +1,145 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px;
+  border-radius: 10px;
+  background: var(--surface);
+  transition: box-shadow 0.2s;
+}
+
+.card[data-selected] {
+  box-shadow: inset 0 0 0 2px var(--brand-soft);
+}
+
+.media {
+  position: relative;
+  align-self: stretch;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 101px;
+  min-height: 101px;
+}
+
+.image {
+  width: 101px;
+  height: 101px;
+  object-fit: contain;
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  white-space: nowrap;
+  color: var(--surface);
+  background: var(--brand);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.85px;
+  color: var(--ink-soft);
+}
+
+.description {
+  margin-top: -2px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.75px;
+  white-space: pre-line;
+  color: var(--ink-muted);
+}
+
+.description a {
+  white-space: nowrap;
+  color: var(--link);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  color: var(--ink-price);
+}
+
+.price s {
+  color: var(--sale);
+}
+
+/* Tablet: photo on top, prices side by side. */
+@media (min-width: 700px) and (max-width: 1239.98px) {
+  .card {
+    flex-direction: column;
+    padding: 15px 11px;
+  }
+
+  .media {
+    align-self: auto;
+    width: 100%;
+  }
+
+  .image {
+    width: 146px;
+    height: 146px;
+  }
+
+  .content {
+    width: 100%;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .footer {
+    margin-top: auto;
+  }
+
+  .price {
+    flex-flow: row wrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1240px) {
+  .card {
+    gap: var(--media-gap);
+  }
+
+  .card:not([data-fill]) .content {
+    flex: 0 1 205px;
+  }
+}

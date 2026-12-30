@@ -1,0 +1,57 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 26px;
+  padding: 0 3px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.6px;
+  color: var(--ink-soft);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 0.5px var(--chip-line);
+  cursor: pointer;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.chip img {
+  flex: none;
+  object-fit: contain;
+}
+
+.chip[data-active] {
+  background: var(--chip-active);
+  box-shadow: inset 0 0 0 0.5px var(--success);
+}
+
+.input {
+  position: absolute;
+  inset: -4px -3px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    box-shadow: inset 0 0 0 1px var(--success);
+  }
+}
