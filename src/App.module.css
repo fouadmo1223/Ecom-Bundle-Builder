@@ -1,0 +1,48 @@
+.page {
+  max-width: 1196px;
+  margin-inline: auto;
+}
+
+.heading {
+  padding: 31px 16px 15px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 700px) {
+  .page {
+    padding: 32px 20px;
+  }
+
+  .heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .builder {
+    display: grid;
+    gap: 13px;
+    margin-bottom: 32px;
+  }
+}
+
+@media (min-width: 1240px) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 768fr) 399px;
+    align-items: start;
+    gap: 29px;
+    padding: 49px 0;
+  }
+
+  .builder {
+    margin-bottom: 0;
+  }
+}
