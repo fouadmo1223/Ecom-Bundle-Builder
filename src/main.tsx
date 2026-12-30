@@ -4,11 +4,23 @@ import '@fontsource-variable/urbanist/wght.css'
 import '@fontsource-variable/urbanist/wght-italic.css'
 import './styles.css'
 import { App } from './App'
-import bundle from './data/bundle.json'
-import type { Catalog } from './types'
+import { StatusScreen } from './components/StatusScreen'
+import { loadCatalog } from './lib/catalog'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App catalog={bundle as Catalog} />
-  </StrictMode>,
-)
+const root = createRoot(document.getElementById('root')!)
+
+async function start() {
+  root.render(<StatusScreen message="Loading your system…" />)
+  try {
+    const catalog = await loadCatalog()
+    root.render(
+      <StrictMode>
+        <App catalog={catalog} />
+      </StrictMode>,
+    )
+  } catch {
+    root.render(<StatusScreen message="We couldn’t load the products." onRetry={start} />)
+  }
+}
+
+start()
