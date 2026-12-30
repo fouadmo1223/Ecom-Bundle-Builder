@@ -1,0 +1,131 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.thumb {
+  flex: none;
+  width: 41px;
+  height: 41px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: var(--track);
+  color: var(--ink);
+}
+
+.variant {
+  display: block;
+  color: var(--ink-meta);
+}
+
+.price {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 37px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: -0.01em;
+}
+
+.price s {
+  color: var(--ink-meta);
+}
+
+.price strong {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.line .price {
+  margin-left: 4px;
+}
+
+.plan {
+  display: flex;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.plan img {
+  flex: none;
+  width: 14px;
+  height: 17px;
+}
+
+.planName {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17px;
+  letter-spacing: -0.002em;
+  color: var(--ink);
+}
+
+@media (min-width: 700px) and (max-width: 1239.98px) {
+  .name {
+    font-size: 18px;
+  }
+
+  .variant {
+    font-size: 14px;
+  }
+
+  .price {
+    flex-direction: row;
+    gap: 10px;
+    font-size: 16px;
+  }
+
+  .plan {
+    align-items: center;
+  }
+
+  .plan img {
+    width: 26px;
+    height: 31px;
+  }
+
+  .planName {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1240px) {
+  .name,
+  .price {
+    font-size: 14px;
+  }
+
+  .price {
+    min-width: 39px;
+  }
+
+  .plan img {
+    width: 20px;
+    height: 24px;
+  }
+
+  .planName {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
