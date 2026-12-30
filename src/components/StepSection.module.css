@@ -1,0 +1,210 @@
+.step {
+  transition: background-color 0.25s;
+}
+
+.step[data-open] {
+  background: var(--panel);
+}
+
+.label {
+  padding: 5px 15px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--ink-label);
+}
+
+.body {
+  border-block: 1px solid var(--rule);
+}
+
+.step[data-open] .body {
+  border-bottom-color: transparent;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 19px 15px;
+  scroll-margin-block: 36px;
+  text-align: left;
+}
+
+.step[data-open] .header {
+  padding-bottom: 15px;
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.icon img {
+  max-width: none;
+  scale: 0.78;
+}
+
+.title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--track);
+  color: var(--ink);
+}
+
+.state {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--brand);
+}
+
+.caret {
+  transition: rotate 0.25s;
+}
+
+.step[data-open] .caret {
+  rotate: 180deg;
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.step[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: visibility 0.3s;
+}
+
+.step[data-open] .clip {
+  visibility: visible;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 0 15px 20px;
+}
+
+.cards {
+  display: grid;
+  gap: 15px;
+  width: 100%;
+}
+
+.next {
+  max-width: 100%;
+  min-height: 39px;
+  padding: 5px 24px;
+  border: 1px solid var(--brand);
+  border-radius: 7px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: var(--track);
+  color: var(--brand);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+@media (hover: hover) {
+  .next:hover {
+    color: var(--surface);
+    background: var(--brand);
+  }
+
+  .header:hover .title {
+    color: var(--brand);
+  }
+}
+
+@media (min-width: 700px) {
+  .step[data-open] {
+    border-radius: 10px;
+  }
+
+  .label {
+    padding-block: 0 5px;
+  }
+
+  .step[data-open] .label {
+    padding-top: 15px;
+    font-size: 12px;
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .icon img {
+    scale: 1;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  /* Collapsed steps only show the count on phones. */
+  .step:not([data-open]) .count {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cards > * {
+    width: calc((100% - 30px) / 3);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1239.98px) {
+  .label {
+    font-size: 12px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 30px;
+  }
+
+  .icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .icon img {
+    scale: 1.15;
+  }
+}
+
+@media (min-width: 1240px) {
+  .cards > * {
+    width: calc((100% - 15px) / 2);
+  }
+}
