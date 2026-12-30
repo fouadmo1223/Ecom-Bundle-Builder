@@ -1,0 +1,124 @@
+:root {
+  /* Colours, straight from the Figma file */
+  --brand: #4e2fd2;
+  --brand-strong: #3d22b0;
+  --brand-soft: rgb(78 47 210 / 0.7);
+  --surface: #fff;
+  --panel: #edf4ff;
+  --ink: #0b0d10;
+  --ink-soft: #1f1f1f;
+  --ink-muted: rgb(31 31 31 / 0.75);
+  --ink-label: #484848;
+  --ink-price: #575757;
+  --ink-meta: #6f7882;
+  --ink-faint: #a8b2bd;
+  --icon-strong: #525963;
+  --line: #ced6de;
+  --rule: rgb(31 31 31 / 0.5);
+  --control: #f0f4f7;
+  --control-line: #e6ebf0;
+  --control-disabled: #f1f1f2;
+  --chip-line: #ccc;
+  --chip-active: rgb(29 240 187 / 0.04);
+  --success: #0aa288;
+  --success-strong: #077a66;
+  --sale: #d8392b;
+  --link: #00e;
+
+  /* Gilroy is licensed, Urbanist is the closest free match. Swap it here. */
+  --font: 'Urbanist Variable', 'Urbanist', system-ui, sans-serif;
+  /* Urbanist runs narrower than Gilroy, this brings the line lengths back. */
+  --track: 0.02em;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand) var(--panel);
+}
+
+/* Browsers without the standard properties */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--panel);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 2px solid var(--panel);
+    border-radius: 10px;
+    background: var(--brand);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.accent {
+  color: var(--brand);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
